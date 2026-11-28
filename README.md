@@ -62,7 +62,7 @@ User credentials, profile changes, account details, account balances, transactio
 
 Local runs use the existing file-based H2 database at `C:/Softwares/h2/h2 database/northstar`, preserving the current local user records. Set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, and `SPRING_DATASOURCE_PASSWORD` to use PostgreSQL or another configured JDBC database. PostgreSQL's JDBC driver is included. For a hosted deployment, use a persistent database, set `JWT_SECRET` and database credentials in the platform's secret manager, leave `DEMO_DATA_ENABLED` unset or false, and set `JPA_DDL_AUTO=validate` after schema creation/migration. Container-local H2 files can be lost when an ephemeral service is replaced.
 
-Demo profile and sample account creation are both opt-in with `DEMO_DATA_ENABLED=true`; the default is disabled so a deployment does not create a known customer password or sample financial data. Existing records are not removed when the flag is disabled.
+Demo profile and sample account creation are both opt-in with `DEMO_DATA_ENABLED=true`; the default is disabled so a deployment does not create a known customer password or sample financial data. Existing records are not removed when the flag is disabled, but the known demo password is rejected unless demo mode is explicitly enabled.
 
 Protected customer data is queried using the authenticated JWT subject as the owner key. API authorization is deny-by-default for API paths, and responses carry no-store cache controls. The API does not implement MFA, verified email changes, or a real banking rail; add these controls and complete an independent security review before handling real financial data.
 

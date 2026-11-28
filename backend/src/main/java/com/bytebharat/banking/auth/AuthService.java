@@ -7,6 +7,7 @@ import java.time.Instant;
 import java.util.Locale;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,15 +29,18 @@ public class AuthService {
     private final PasswordEncoder encoder;
     private final JwtService jwt;
     private final PasswordResetEmailService resetEmail;
+    private final boolean demoDataEnabled;
     private final SecureRandom secureRandom = new SecureRandom();
 
     public AuthService(DigitalUserRepository users, PasswordResetChallengeRepository resetChallenges,
-            PasswordEncoder encoder, JwtService jwt, PasswordResetEmailService resetEmail) {
+            PasswordEncoder encoder, JwtService jwt, PasswordResetEmailService resetEmail,
+            @Value("${app.demo-data.enabled:false}") boolean demoDataEnabled) {
         this.users = users;
         this.resetChallenges = resetChallenges;
         this.encoder = encoder;
         this.jwt = jwt;
         this.resetEmail = resetEmail;
+        this.demoDataEnabled = demoDataEnabled;
     }
 
     @Transactional(noRollbackFor = AuthFailure.class)
@@ -59,7 +63,12 @@ public class AuthService {
             }
             user.unlockExpired();
         }
-        if (!encoder.matches(password, user.getPasswordHash())) {
+        boolean passwordMatches = encoder.matches(password, user.getPasswordHash());
+        if (!demoDataEnabled && "customer".equalsIgnoreCase(user.getUserId())
+                && "Banking@12345".equals(password)) {
+            throw new AuthFailure(INVALID_CREDENTIALS);
+        }
+        if (!passwordMatches) {
             user.recordFailure(MAX_LOGIN_ATTEMPTS, now.plus(LOGIN_LOCK_DURATION));
             throw new AuthFailure(INVALID_CREDENTIALS);
         }
