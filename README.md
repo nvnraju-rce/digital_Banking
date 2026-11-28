@@ -33,6 +33,8 @@ Open another PowerShell window in `frontend` and run:
 
 Open the Vite URL, usually `http://localhost:5173`. Vite forwards `/api` requests to port 8080.
 
+When the API is running with `DEMO_DATA_ENABLED=true`, enable the local demo customer picker in the sign-in screen by setting `$env:VITE_DEMO_DATA_ENABLED = "true"` in the frontend PowerShell window before `npm run dev`. Keep this flag disabled in shared or hosted frontend builds; it reveals the local demo password.
+
 ## Sign in
 
 Demo data is disabled by default. For local demonstration only, set `DEMO_DATA_ENABLED=true` before starting the API. The customer IDs below are also their login IDs; all use the local demo password `Banking@12345`. Never enable demo data in a shared or hosted environment. Passwords are BCrypt-hashed, and five consecutive invalid attempts lock an account for 15 minutes.

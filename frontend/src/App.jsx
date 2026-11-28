@@ -36,6 +36,13 @@ const WIDGETS = [
 ];
 const DEFAULT_WIDGETS = WIDGETS.map((widget) => widget.id);
 const DASHBOARD_PROFILE_VERSION = 1;
+const DEMO_CUSTOMERS = [
+  { id: "CUSTOMER-10043", name: "Aarav Mehta" },
+  { id: "CUSTOMER-10044", name: "Ananya Rao" },
+  { id: "CUSTOMER-10045", name: "Rohan Iyer" }
+];
+const SHOW_DEMO_ACCESS = import.meta.env.VITE_DEMO_DATA_ENABLED === "true";
+const DEMO_PASSWORD = "Banking@12345";
 const money = (amount, currency = "INR") =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency, maximumFractionDigits: 2 }).format(amount);
 function readPreference(name, fallback) {
@@ -85,6 +92,7 @@ function Welcome({ onLogin, error, busy, onResetRequest, onResetComplete }) {
       {error && <div className="login-error" role="alert">{error}</div>}
       <button className="primary-btn full" disabled={busy}>{busy ? "Signing in…" : "Sign in"}<Icon name="arrow" size={16} /></button>
       <button type="button" className="link-btn forgot-link" onClick={()=>{setReset(true);setResetMessage("");}}>Forgot password?</button>
+      {SHOW_DEMO_ACCESS && <details className="demo-access"><summary>Try a demo customer</summary><p>Local demo only · Password <code>{DEMO_PASSWORD}</code></p><div className="demo-customer-list">{DEMO_CUSTOMERS.map(customer=><button key={customer.id} type="button" className="demo-customer-button" onClick={()=>{setUserId(customer.id);setPassword(DEMO_PASSWORD);}}><span><b>{customer.name}</b><small>{customer.id}</small></span><Icon name="arrow" size={15}/></button>)}</div></details>}
     </form>}<div className="login-highlights"><div><i>01</i><span><b>Accounts</b><small>Everyday banking</small></span></div><div><i>02</i><span><b>Grow</b><small>Deposits & insights</small></span></div><div><i>03</i><span><b>Payments</b><small>Made simple</small></span></div></div>{resetMessage&&<div className="welcome-card reset-message">{resetMessage}</div>}<p className="welcome-footer">Privacy · Security · Accessibility · Banking for everyday life</p></section>
   </main>;
 }
