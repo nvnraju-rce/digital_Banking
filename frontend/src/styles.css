@@ -296,3 +296,57 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#068
 .app-frame.theme-dark .sidebar .nav-submenu .nav-item{color:#d9e9e8}
 .app-frame.theme-dark input,.app-frame.theme-dark select{border-color:rgba(255,255,255,.17);color:#edf7f6;background:rgba(255,255,255,.08)}
 .app-frame.theme-dark input::placeholder{color:#aabbbb}
+
+/* Glass treatment for the sign-in home page */
+.welcome{
+  color:#17343c;
+  background:
+    radial-gradient(ellipse at 8% 12%,rgba(99,207,202,.23),transparent 35%),
+    radial-gradient(ellipse at 94% 7%,rgba(233,175,106,.2),transparent 31%),
+    linear-gradient(145deg,#eaf4f3 0%,#f5f5f0 54%,#e9f1f2 100%);
+}
+.welcome-hero{
+  isolation:isolate;
+  background:radial-gradient(ellipse at 18% 75%,rgba(79,185,179,.3),transparent 43%),radial-gradient(ellipse at 100% 0%,rgba(231,171,101,.2),transparent 36%),linear-gradient(148deg,rgba(18,57,65,.94),rgba(24,83,91,.91) 58%,rgba(20,64,74,.96));
+}
+.welcome-hero:before{content:"";position:absolute;z-index:-1;inset:18% -10% auto 28%;height:45%;border:1px solid rgba(255,255,255,.15);border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.015));filter:blur(1px);transform:rotate(-16deg)}
+.welcome-hero:after{border-color:rgba(255,255,255,.2);box-shadow:0 0 0 52px rgba(255,255,255,.07),0 0 0 106px rgba(255,255,255,.04)}
+.welcome-copy .eyebrow{color:#b8e7df}
+.welcome-copy>p{color:#d9eeeb}
+.welcome-panel{position:relative;isolation:isolate;background:rgba(242,248,247,.48);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%)}
+.welcome-panel:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 86% 18%,rgba(255,255,255,.8),transparent 45%);pointer-events:none}
+.welcome-top{color:#627c80}
+.welcome-region{color:#167b82}
+.login-intro .eyebrow{color:#168087}
+.login-intro h2{color:#193e45}
+.login-intro p{color:#60777b}
+.welcome-panel .welcome-card,.welcome-panel>.welcome-card{
+  position:relative;
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:26px;
+  background:rgba(255,255,255,.58);
+  box-shadow:0 24px 70px rgba(20,67,73,.14),inset 0 1px 0 rgba(255,255,255,.94);
+  backdrop-filter:blur(26px) saturate(165%);
+  -webkit-backdrop-filter:blur(26px) saturate(165%);
+}
+.login-form:before{height:4px;background:linear-gradient(90deg,#51c2b8,#f2bd7c 52%,#53b7c1)}
+.login-form .welcome-symbol{color:#167e83;background:linear-gradient(145deg,rgba(97,202,194,.22),rgba(78,169,186,.16));border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 20px rgba(20,105,109,.1)}
+.login-form h2{color:#193e45}
+.login-form>p{color:#62787c}
+.login-form label{color:#36585d}
+.login-form input{min-height:46px;border:1px solid rgba(255,255,255,.9);border-radius:15px;color:#173c42;background:rgba(255,255,255,.66);box-shadow:inset 0 1px 3px rgba(23,68,73,.06),0 4px 12px rgba(23,68,73,.04)}
+.login-form input:focus{outline:3px solid rgba(64,177,178,.2);border-color:#53b7b1;background:rgba(255,255,255,.86)}
+.welcome .primary-btn{min-height:49px;border:1px solid rgba(255,255,255,.42);border-radius:999px;color:#fff;background:linear-gradient(135deg,#168c8c,#176b7b);box-shadow:0 10px 22px rgba(18,103,122,.22),inset 0 1px 0 rgba(255,255,255,.36);font-weight:750;transition:transform .18s ease,box-shadow .18s ease}
+.welcome .primary-btn:hover{transform:translateY(-1px);box-shadow:0 14px 26px rgba(18,103,122,.28),inset 0 1px 0 rgba(255,255,255,.42)}
+.welcome .link-btn{color:#137d83}
+.welcome .link-btn:hover{color:#0d5f68}
+.login-highlights>div{border:1px solid rgba(255,255,255,.82);border-radius:17px;background:rgba(255,255,255,.46);box-shadow:0 8px 22px rgba(20,67,73,.07),inset 0 1px 0 rgba(255,255,255,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.login-highlights i{border-radius:10px;background:linear-gradient(145deg,#24a3a0,#176c7a);box-shadow:0 4px 10px rgba(18,103,122,.18)}
+.login-highlights>div:nth-child(2) i{background:linear-gradient(145deg,#e7ad66,#bb7540)}
+.welcome-panel>.welcome-footer{color:#75898b}
+.welcome .reset-message{color:#31585c}
+@media(max-width:700px){
+  .welcome-panel{background:rgba(241,247,246,.58);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .welcome-panel .welcome-card,.welcome-panel>.welcome-card{border-radius:23px}
+}
+@media(prefers-reduced-motion:reduce){.welcome *{transition-duration:.01ms!important;animation-duration:.01ms!important}}
