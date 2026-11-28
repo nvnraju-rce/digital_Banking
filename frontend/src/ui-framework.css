@@ -1,0 +1,249 @@
+/* ByteBharat application UI system, based on shared tokens and responsive
+   shell patterns from the supplied channel framework reference. */
+:root {
+  --bb-font-sans: "DM Sans", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bb-brand-700: #0d6570;
+  --bb-brand-600: #117f87;
+  --bb-brand-500: #17979a;
+  --bb-brand-100: #e6f4f2;
+  --bb-ink-900: #17363d;
+  --bb-ink-700: #425c62;
+  --bb-ink-500: #6e8589;
+  --bb-border: rgba(54, 105, 110, .14);
+  --bb-border-glass: rgba(255, 255, 255, .76);
+  --bb-canvas: #edf4f3;
+  --bb-surface: rgba(255, 255, 255, .76);
+  --bb-surface-strong: rgba(255, 255, 255, .9);
+  --bb-nav-width: 252px;
+  --bb-header-height: 70px;
+  --bb-radius-sm: 10px;
+  --bb-radius-md: 15px;
+  --bb-radius-lg: 20px;
+  --bb-space-1: 4px;
+  --bb-space-2: 8px;
+  --bb-space-3: 12px;
+  --bb-space-4: 16px;
+  --bb-space-5: 20px;
+  --bb-shadow-soft: 0 8px 22px rgba(25, 63, 70, .07);
+  --bb-shadow-raised: 0 16px 36px rgba(25, 63, 70, .12);
+  --bb-focus: 0 0 0 3px rgba(23, 151, 154, .32);
+}
+
+.app-frame {
+  min-height: 100vh;
+  color: var(--bb-ink-900);
+  font-family: var(--bb-font-sans);
+  background:
+    radial-gradient(ellipse at 8% 4%, rgba(76, 184, 175, .15), transparent 35%),
+    radial-gradient(ellipse at 95% 8%, rgba(224, 168, 101, .12), transparent 30%),
+    linear-gradient(140deg, #edf5f4, #f7f7f2 56%, #eaf2f2);
+  --ink: var(--bb-ink-900);
+  --muted: var(--bb-ink-500);
+  --line: var(--bb-border);
+  --surface: var(--bb-surface-strong);
+  --canvas: var(--bb-canvas);
+  --blue: var(--bb-brand-600);
+  --blue-soft: var(--bb-brand-100);
+  --shadow: var(--bb-shadow-soft);
+}
+
+/* One continuous application header, aligned to the navigation rail. */
+.app-frame .topbar {
+  position: fixed;
+  z-index: 25;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--bb-space-4);
+  width: 100%;
+  height: var(--bb-header-height);
+  min-height: var(--bb-header-height);
+  margin: 0;
+  padding: 0 clamp(18px, 2.4vw, 36px);
+  border: 0;
+  border-bottom: 1px solid var(--bb-border-glass);
+  border-radius: 0;
+  color: var(--bb-ink-900);
+  background: rgba(248, 252, 251, .86);
+  box-shadow: 0 5px 18px rgba(20, 57, 63, .055);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+}
+
+.app-frame .topbar-left { grid-column: 1; min-width: 0; gap: var(--bb-space-3); }
+.app-frame .topbar-brand { position: static; grid-column: 2; justify-self: center; transform: none; }
+.app-frame .topbar-actions { grid-column: 3; justify-self: end; min-width: 0; gap: var(--bb-space-2); }
+.app-frame .topbar .brand { color: var(--bb-ink-900); }
+.app-frame .topbar .brand small { color: var(--bb-ink-500); }
+.app-frame .topbar .breadcrumb { overflow: hidden; color: var(--bb-ink-500); text-overflow: ellipsis; white-space: nowrap; }
+.app-frame .topbar .breadcrumb strong { color: var(--bb-ink-900); }
+.app-frame .topbar .breadcrumb b { color: #9ab1b1; }
+
+.app-frame .sidebar {
+  position: fixed;
+  z-index: 20;
+  top: var(--bb-header-height);
+  bottom: 0;
+  left: 0;
+  width: var(--bb-nav-width);
+  max-width: var(--bb-nav-width);
+  padding: 18px 14px 16px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 0;
+  background: linear-gradient(180deg, rgba(21, 64, 73, .94), rgba(16, 48, 58, .94));
+  box-shadow: 8px 0 22px rgba(18, 48, 57, .07);
+  backdrop-filter: blur(16px) saturate(125%);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+}
+
+.app-frame .sidebar .brand { padding: 2px 8px 18px; }
+.app-frame .sidebar-label { margin: 8px 0; padding: 0 10px; color: #d9b383; font-size: 10px; letter-spacing: .12em; }
+.app-frame .banking-nav { gap: 5px; }
+.app-frame .nav-group { min-width: 0; }
+.app-frame .nav-group-toggle,
+.app-frame .primary-nav,
+.app-frame .nav-submenu .nav-item {
+  min-height: 42px;
+  border-radius: var(--bb-radius-sm);
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.app-frame .nav-group-toggle:hover,
+.app-frame .primary-nav:hover,
+.app-frame .nav-submenu .nav-item:hover { transform: none; background: rgba(255, 255, 255, .1); }
+.app-frame .nav-group-toggle[aria-expanded="true"],
+.app-frame .primary-nav.active,
+.app-frame .nav-group:has(.nav-item.active) > .nav-group-toggle {
+  border-color: rgba(154, 220, 211, .28);
+  color: #fff;
+  background: rgba(48, 132, 137, .48);
+  box-shadow: inset 3px 0 #9bd7c9;
+}
+.app-frame .sidebar .nav-group > .nav-submenu {
+  width: auto;
+  max-width: none;
+  margin: 4px 0 6px 12px;
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-left: 0;
+  border-radius: var(--bb-radius-sm);
+  background: rgba(6, 28, 37, .24);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.app-frame .nav-submenu .nav-item { min-height: 36px; padding: 8px 9px; border-radius: 8px; }
+.app-frame .nav-submenu .nav-child { min-height: 33px; margin-left: 8px; padding: 7px 8px; }
+.app-frame .sidebar .nav-submenu .nav-item.active,
+.app-frame .sidebar .nav-submenu .nav-child.active { border-color: transparent; border-radius: 8px; background: rgba(54, 150, 151, .42); box-shadow: inset 2px 0 #9bd7c9; }
+.app-frame .sidebar-note { margin: 10px 2px; padding: 11px; }
+
+.app-frame .main-area {
+  width: calc(100% - var(--bb-nav-width));
+  max-width: none;
+  min-height: 100vh;
+  margin: 0 0 0 var(--bb-nav-width);
+  padding: calc(var(--bb-header-height) + 18px) clamp(20px, 2.5vw, 38px) 28px;
+  background: transparent;
+}
+.app-frame .service-banner { margin: 0 0 12px auto; }
+.app-frame .page-heading { margin: 4px 0 15px; }
+.app-frame .page-meta { min-height: 15px; margin: 0 0 5px; }
+.app-frame .widget-stack { gap: 12px; }
+.app-frame .two-column { gap: 14px; }
+.app-frame .balances-grid { gap: 11px; }
+
+/* Shared surface, control, and action styles follow the reference token model. */
+.app-frame :is(.panel, .page-panel, .balance-card, .activity-panel, .spending-panel, .goal-panel, .insight-panel, .overview-art-banner) {
+  border: 1px solid var(--bb-border-glass);
+  border-radius: var(--bb-radius-md);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .84), rgba(244, 250, 249, .72));
+  box-shadow: var(--bb-shadow-soft);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+}
+.app-frame .balance-total { border-color: rgba(255, 255, 255, .24); background: linear-gradient(125deg, #0d6570, #148c91 56%, #36aaa2) !important; box-shadow: 0 10px 24px rgba(13, 101, 112, .2) !important; }
+.app-frame .two-column > .panel,
+.app-frame .two-column > .panel + .panel { min-width: 0; border-radius: var(--bb-radius-md); }
+.app-frame :is(.primary-btn, .secondary-btn, .quick-btn, .customize-button, .icon-button, .appearance-buttons button, .move-buttons button) {
+  min-height: 40px;
+  border: 1px solid rgba(255, 255, 255, .78);
+  border-radius: 12px;
+  box-shadow: 0 4px 13px rgba(25, 63, 70, .075);
+  transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease, border-color .16s ease;
+}
+.app-frame .primary-btn { color: #fff; border-color: rgba(255, 255, 255, .22); background: linear-gradient(120deg, var(--bb-brand-700), var(--bb-brand-500)); box-shadow: 0 7px 18px rgba(13, 101, 112, .2); }
+.app-frame :is(.secondary-btn, .customize-button, .quick-btn, .appearance-buttons button, .move-buttons button) { color: var(--bb-brand-700); background: rgba(255, 255, 255, .68); }
+.app-frame .icon-button { color: var(--bb-ink-700); background: rgba(255, 255, 255, .7); }
+.app-frame :is(.primary-btn, .secondary-btn, .quick-btn, .customize-button, .icon-button):hover { transform: translateY(-1px); box-shadow: var(--bb-shadow-raised); }
+.app-frame .primary-btn:disabled { transform: none; box-shadow: none; }
+.app-frame :is(input:not([type="checkbox"]), select, textarea) { min-height: 42px; border: 1px solid var(--bb-border); border-radius: 10px; color: var(--bb-ink-900); background: rgba(255, 255, 255, .82); }
+.app-frame :is(button, input, select, textarea, a):focus-visible { outline: none; box-shadow: var(--bb-focus); }
+
+.app-frame.theme-dark {
+  --bb-ink-900: #e7f1f1;
+  --bb-ink-700: #c0d2d4;
+  --bb-ink-500: #9fb8bb;
+  --bb-border: rgba(219, 240, 239, .15);
+  --bb-border-glass: rgba(219, 240, 239, .14);
+  --bb-surface: rgba(30, 52, 60, .72);
+  --bb-surface-strong: rgba(30, 52, 60, .88);
+  --bb-canvas: #14272e;
+  --bb-shadow-soft: 0 8px 22px rgba(0, 0, 0, .16);
+  --bb-shadow-raised: 0 16px 36px rgba(0, 0, 0, .24);
+  color: var(--bb-ink-900);
+  background: radial-gradient(ellipse at 8% 4%, rgba(32, 135, 133, .2), transparent 35%), linear-gradient(140deg, #14252d, #172c35 58%, #18353a);
+}
+.app-frame.theme-dark .topbar { border-bottom-color: var(--bb-border); background: rgba(22, 43, 50, .9); }
+.app-frame.theme-dark .topbar .brand,
+.app-frame.theme-dark .topbar .breadcrumb strong { color: #e7f1f1; }
+.app-frame.theme-dark .topbar .brand small,
+.app-frame.theme-dark .topbar .breadcrumb { color: #a9c3c5; }
+.app-frame.theme-dark :is(.panel, .page-panel, .balance-card, .activity-panel, .spending-panel, .goal-panel, .insight-panel, .overview-art-banner, .two-column > .panel, .two-column > .panel + .panel) { border-color: var(--bb-border); background: linear-gradient(135deg, rgba(34, 61, 68, .88), rgba(28, 47, 57, .78)); }
+.app-frame.theme-dark :is(input:not([type="checkbox"]), select, textarea) { color: var(--bb-ink-900); background: rgba(26, 49, 57, .94); }
+.app-frame.theme-dark :is(.secondary-btn, .customize-button, .quick-btn, .icon-button, .appearance-buttons button, .move-buttons button) { border-color: var(--bb-border); color: #d5e8e8; background: rgba(37, 68, 75, .82); }
+
+@media (max-width: 1100px) {
+  .app-frame .topbar { border-radius: 0; }
+  .app-frame .topbar-actions { gap: 6px; }
+  .app-frame .topbar .search-box { width: min(180px, 18vw); }
+}
+
+@media (max-width: 900px) {
+  .app-frame .topbar { height: 64px; min-height: 64px; grid-template-columns: minmax(0, 1fr) auto; padding: 0 14px; }
+  .app-frame .topbar-left { grid-column: 1; gap: 9px; }
+  .app-frame .topbar-brand { display: none; }
+  .app-frame .topbar-actions { grid-column: 2; }
+  .app-frame .topbar .mobile-menu { display: grid; }
+  .app-frame .sidebar { top: 64px; bottom: 0; width: min(300px, calc(100vw - 42px)); max-width: calc(100vw - 42px); padding: 16px 13px; transform: translateX(calc(-100% - 10px)); transition: transform .2s ease; box-shadow: 16px 0 36px rgba(8, 32, 39, .24); }
+  .app-frame .sidebar.open { transform: translateX(0); }
+  .app-frame .sidebar-backdrop { position: fixed; z-index: 19; inset: 64px 0 0; display: block; width: 100%; height: auto; border: 0; background: rgba(10, 31, 38, .34); backdrop-filter: blur(3px); }
+  .app-frame .main-area { width: 100%; margin: 0; padding: 78px 18px 24px; }
+}
+
+@media (max-width: 600px) {
+  .app-frame .topbar { padding: 0 10px; }
+  .app-frame .topbar-actions { gap: 5px; }
+  .app-frame .topbar .search-box,
+  .app-frame .topbar-actions > [aria-label="Notifications"] { display: none; }
+  .app-frame .topbar .secondary-btn { min-height: 34px; padding: 0 9px; font-size: 10px; }
+  .app-frame .topbar .icon-button { width: 36px; min-height: 36px; height: 36px; }
+  .app-frame .topbar .customize-button { min-height: 36px; height: 36px; padding: 0 9px; font-size: 10px; }
+  .app-frame .main-area { padding: 76px 12px 20px; }
+  .app-frame .widget-stack { gap: 10px; }
+  .app-frame .balances-grid { gap: 8px; }
+  .app-frame .two-column { gap: 10px; }
+  .app-frame :is(.panel, .page-panel, .balance-card, .activity-panel, .spending-panel, .goal-panel, .insight-panel) { border-radius: 13px; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .app-frame .topbar,
+  .app-frame :is(.panel, .page-panel, .balance-card, .activity-panel, .spending-panel, .goal-panel, .insight-panel, .overview-art-banner) { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-frame *, .app-frame *::before, .app-frame *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

@@ -85,4 +85,4 @@ In a second window, set the same mock host key and a JWT signing key, then start
 
 ## Frontend customization
 
-Use the **Customize** button to arrange dashboard widgets and change appearance. Navigation and widgets are in `frontend/src/App.jsx`; colors, spacing, and responsive behavior are in `frontend/src/styles.css`.
+Use the **Customize** button to arrange dashboard widgets and change appearance. Navigation and widgets are in `frontend/src/App.jsx`. Shared design tokens, application-shell layout, and reusable control styles live in `frontend/src/ui-framework.css`; screen and feature styling remains in `frontend/src/styles.css`.
