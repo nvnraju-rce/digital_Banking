@@ -74,6 +74,15 @@ The application is a modular monolith: controllers delegate to module services a
 
 Core banking access is selected at startup using `CORE_BANKING_TYPE`. A Spring-managed adapter factory routes the application's stable ports to the one matching `CoreBankingProvider`. The `database` provider is the default and reads/writes accounts, balances, cards, and transactions through the database-backed `CoreBankingService`. Add host-specific providers behind the same port, mark each as conditional on its type, and map host DTOs to the application models inside that provider. If no provider or multiple providers match, startup fails rather than falling back to the database. Changing the type requires an application restart. A real host provider still needs that host's API contract, credentials setup, and transport configuration.
 
+### Run the sandbox core host
+
+The repository includes a separate local mock host so the HTTP adapter path can be exercised without connecting to a bank. It uses in-memory sample data and binds to `127.0.0.1` by default. In one PowerShell window:
+
+    $env:CORE_BANKING_HOST_API_KEY = 'local-mock-core-host-key-only-2026'
+    node .\mock-core-host\server.mjs
+
+In a second window, set the same mock host key and a JWT signing key, then start the API with `CORE_BANKING_TYPE=sandbox-host` and `DEMO_DATA_ENABLED=true`. The sandbox host supports account inquiry/open/update, statements, cards, transfers, payment debits, and deposit reserves. It simulates changes only in its process memory; it does not connect to a real bank or move funds. Keep this mock key and host local.
+
 ## Frontend customization
 
 Use the **Customize** button to arrange dashboard widgets and change appearance. Navigation and widgets are in `frontend/src/App.jsx`; colors, spacing, and responsive behavior are in `frontend/src/styles.css`.
