@@ -464,3 +464,110 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#068
 .app-frame.theme-dark .topbar-actions .customize-button{color:#ffcf94;border-color:#cc9156;background:rgba(77,56,36,.62)}
 .app-frame.theme-dark .topbar .search-box{color:#e5f2f1;border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.1)}
 .app-frame.theme-dark .topbar .search-box input{color:#edf7f6}
+
+/* Cohesive banking workspace: continuous app shell, quiet section dividers. */
+.app-frame{--canvas:#f5f8f7;--surface:transparent;--ink:#18343b;--muted:#586f74;--line:#dce6e5;background:#f5f8f7;color:#18343b}
+.app-frame .main-area{background:#f5f8f7}
+.app-frame .sidebar{color:#e2eeee;background:#153b42;border:0;border-right:1px solid #ffffff18;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.app-frame .sidebar .brand{color:#fff}
+.app-frame .sidebar .brand small{color:#bdd2d4}
+.app-frame .sidebar-label{color:#a9c6c7}
+.app-frame .sidebar .banking-nav{width:100%;margin:8px 0;padding:0;display:grid;justify-items:stretch;gap:4px;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.app-frame .sidebar .primary-nav,.app-frame .sidebar .nav-group{position:relative;width:100%;min-width:0;margin:0}
+.app-frame .sidebar .primary-nav,.app-frame .sidebar .nav-group-toggle{width:100%;height:auto;min-height:44px;padding:0 12px;display:flex;place-items:initial;align-items:center;justify-content:flex-start;gap:10px;border:0;border-radius:9px;color:#dce9e9;background:transparent;text-align:left}
+.app-frame .sidebar .primary-nav .nav-text,.app-frame .sidebar .nav-group-toggle>span{display:block;flex:1}
+.app-frame .sidebar .nav-group-toggle>i{display:block;margin-left:auto;color:#bdd2d4}
+.app-frame .sidebar .primary-nav svg,.app-frame .sidebar .nav-group-toggle svg{width:18px;height:18px;color:#c1d7d7}
+.app-frame .sidebar .primary-nav:hover,.app-frame .sidebar .nav-group-toggle:hover{color:#fff;background:#ffffff12;transform:none}
+.app-frame .sidebar .primary-nav.active,.app-frame .sidebar .nav-group:has(.nav-item.active)>.nav-group-toggle{color:#fff;border-radius:9px;background:#ffffff17;box-shadow:inset 3px 0 #e6b16e}
+.app-frame .sidebar .primary-nav::after,.app-frame .sidebar .nav-group-toggle::after{display:none}
+.app-frame .sidebar .nav-group>.nav-submenu{position:static;width:auto;max-height:none;display:grid;gap:2px;margin:3px 0 7px 19px;padding:0 0 0 12px;border:0;border-left:1px solid #ffffff2d;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.app-frame .sidebar .nav-submenu .nav-item{min-height:36px;padding:7px 10px;border:0;border-radius:8px;color:#bfd0d0;background:transparent;font-size:11px}
+.app-frame .sidebar .nav-submenu .nav-item:hover{color:#fff;background:#ffffff10;transform:none}
+.app-frame .sidebar .nav-submenu .nav-item.active,.app-frame .sidebar .nav-submenu .nav-child.active{color:#fff;border:0;border-radius:8px;background:#ffffff17;box-shadow:inset 2px 0 #e6b16e}
+.app-frame .sidebar .nav-dot{background:#9bb6b7}
+.app-frame .sidebar .nav-submenu .nav-item.active .nav-dot{background:#e6b16e;box-shadow:none}
+.app-frame .sidebar-note{border:0;border-top:1px solid #ffffff20;border-radius:0;background:transparent;box-shadow:none;padding:14px 9px}
+.app-frame .sidebar-note span,.app-frame .profile small{color:#bfd0d0}
+.app-frame .profile{border-top-color:#ffffff2c}
+.app-frame .main-area{width:min(calc(100% - 230px),1500px);max-width:1500px;margin-left:230px;margin-right:auto;padding:0 0 28px}
+.app-frame .topbar{position:sticky;top:0;z-index:12;min-height:66px;margin:0;padding:8px 24px;border:0;border-bottom:1px solid #dce6e5;border-radius:0;background:#f5f8f7;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.app-frame .topbar .breadcrumb{color:#516a70}
+.app-frame .topbar .breadcrumb strong{color:#183b42}
+.app-frame .topbar .brand{color:#153e46}
+.app-frame .topbar .brand small{color:#59787d}
+.app-frame .topbar-actions .icon-button{width:38px;height:38px;min-height:38px;border:0;border-radius:9px;color:#284f56;background:transparent;box-shadow:none}
+.app-frame .topbar-actions .icon-button:hover{background:#e7efee;box-shadow:none;transform:none}
+.app-frame .topbar-actions .customize-button{min-height:38px;border:1px solid #a96b27;border-radius:8px;color:#784912;background:transparent;box-shadow:none}
+.app-frame .topbar-actions .secondary-btn{min-height:38px;border:0;border-radius:8px;color:#36585e;background:transparent;box-shadow:none}
+.app-frame .topbar .search-box{border:1px solid #d1dfde;border-radius:8px;color:#3a5e64;background:#fff;box-shadow:none}
+.app-frame .topbar .search-box input{background:transparent}
+.app-frame .service-banner{margin:10px 26px 8px auto;padding:0;border:0;border-radius:0;color:#587378;background:transparent;box-shadow:none;font-size:10px}
+.app-frame .page-heading,.app-frame .page-meta,.app-frame .overview-art-banner,.app-frame .overview-summary,.app-frame .widget-stack,.app-frame .two-column,.app-frame .product-inquiry,.app-frame .page-footer,.app-frame .main-area>.page-panel{margin-left:26px;margin-right:26px}
+.app-frame .page-heading{margin-top:10px;margin-bottom:12px}
+.app-frame .overview-art-banner{min-height:105px;margin-top:0;padding:14px 16px;border:0;border-radius:0;background:linear-gradient(90deg,#e5f0ee 0%,#eef4f2 62%,transparent 100%);box-shadow:none}
+.app-frame .overview-summary{padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
+.app-frame .widget-stack{gap:0;border-top:1px solid var(--line)}
+.app-frame .widget-stack>.widget{margin:0;padding:16px 0;border-bottom:1px solid var(--line)}
+.app-frame .panel,.app-frame .page-panel,.app-frame .balance-card,.app-frame .overview-art-banner{border-color:transparent;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.app-frame .balances-grid{gap:0;background:transparent}
+.app-frame .balances-grid .balance-card{min-height:100px;padding:14px 16px;border:0;border-bottom:1px solid var(--line)}
+.app-frame .balance-total{background:linear-gradient(90deg,#e7f2ef,#f5f8f7)!important}
+.app-frame .balance-total .balance-amount{color:#126d70}
+.app-frame .quick-actions{gap:0;padding:0}
+.app-frame .quick-btn{min-height:44px;padding:8px 12px;border:0;border-radius:8px;color:#175d63;background:transparent;box-shadow:none;text-align:left}
+.app-frame .quick-btn:hover{background:#e8f1ef;box-shadow:none;transform:none}
+.app-frame .quick-btn svg{color:#167a7b}
+.app-frame .activity-panel,.app-frame .spending-panel,.app-frame .goal-panel,.app-frame .insight-panel{padding:14px 0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.app-frame .activity-panel .panel-heading{padding:0 0 9px;border-bottom:1px solid var(--line)}
+.app-frame .spending-panel .panel-heading{padding:0 0 8px}
+.app-frame .goal-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center}
+.app-frame .goal-panel .goal-ring{grid-column:2;grid-row:1/5}
+.app-frame .goal-panel .progress-track,.app-frame .goal-panel .goal-meta{grid-column:1/-1}
+.app-frame .insight-panel{padding:14px 0 14px 14px;border-left:3px solid #c98543;background:linear-gradient(90deg,#edf4f2,transparent 85%);color:#183a40}
+.app-frame .insight-panel h2{color:#163d44}
+.app-frame .insight-panel p{color:#45646a}
+.app-frame .two-column{gap:0}
+.app-frame .two-column>.panel{padding:0 22px 0 0}
+.app-frame .two-column>.panel+.panel{padding:0 0 0 22px;border-left:1px solid var(--line)}
+.app-frame .page-panel h2,.app-frame .panel-heading h2{margin-top:0}
+.app-frame .account-row,.app-frame .transaction-row,.app-frame .setting-row,.app-frame .statement-row{border-color:var(--line)}
+.app-frame .page-footer{padding-top:16px;border-top:1px solid var(--line);color:#586f74}
+.app-frame.theme-dark{--canvas:#172326;--surface:transparent;--ink:#edf5f4;--muted:#bdd0ce;--line:#34484a;background:#172326;color:#edf5f4}
+.app-frame.theme-dark .main-area,.app-frame.theme-dark .topbar{background:#172326}
+.app-frame.theme-dark .sidebar{background:#102d33;border-right-color:#ffffff18}
+.app-frame.theme-dark .topbar{border-bottom-color:#34484a}
+.app-frame.theme-dark .topbar .breadcrumb,.app-frame.theme-dark .topbar .breadcrumb strong,.app-frame.theme-dark .topbar .brand,.app-frame.theme-dark .topbar .brand small{color:#e7f1ef}
+.app-frame.theme-dark .topbar-actions .icon-button,.app-frame.theme-dark .topbar-actions .secondary-btn{color:#e7f1ef}
+.app-frame.theme-dark .topbar-actions .icon-button:hover{background:#ffffff12}
+.app-frame.theme-dark .topbar .search-box{border-color:#52676a;background:#213539}
+.app-frame.theme-dark .topbar .search-box input{color:#f0f6f5}
+.app-frame.theme-dark .overview-art-banner,.app-frame.theme-dark .balance-total{background:linear-gradient(90deg,#203a3d,#172326)!important}
+.app-frame.theme-dark .insight-panel{background:linear-gradient(90deg,#223b3e,transparent 85%);color:#eaf5f4}
+.app-frame.theme-dark .insight-panel h2,.app-frame.theme-dark .insight-panel p{color:#eaf5f4}
+.app-frame.theme-dark .page-footer{color:#bdd0ce}
+@media(max-width:1100px){
+  .app-frame .sidebar{border-radius:0 16px 16px 0}
+  .app-frame .main-area{width:100%;max-width:none;margin:0;padding:0 0 20px}
+  .app-frame .topbar{top:0;min-height:64px;margin:0;padding:8px 14px;border-radius:0;background:#f5f8f7;box-shadow:none}
+  .app-frame .page-heading,.app-frame .page-meta,.app-frame .overview-art-banner,.app-frame .overview-summary,.app-frame .widget-stack,.app-frame .two-column,.app-frame .product-inquiry,.app-frame .page-footer,.app-frame .main-area>.page-panel{margin-left:16px;margin-right:16px}
+  .app-frame .service-banner{margin-right:16px}
+}
+@media(max-width:700px){
+  .app-frame .topbar{padding:6px 10px}
+  .app-frame .page-heading,.app-frame .page-meta,.app-frame .overview-art-banner,.app-frame .overview-summary,.app-frame .widget-stack,.app-frame .two-column,.app-frame .product-inquiry,.app-frame .page-footer,.app-frame .main-area>.page-panel{margin-left:12px;margin-right:12px}
+  .app-frame .service-banner{margin-right:12px}
+  .app-frame .two-column>.panel,.app-frame .two-column>.panel+.panel{padding:14px 0;border-left:0}
+  .app-frame .two-column>.panel+.panel{border-top:1px solid var(--line)}
+  .app-frame .balances-grid{grid-template-columns:1fr}
+  .app-frame .quick-actions{display:grid;grid-template-columns:1fr}
+  .app-frame .goal-panel{grid-template-columns:1fr auto}
+  .app-frame .overview-art-banner{min-height:86px}
+}
+@media(min-width:1101px){
+  .app-frame .sidebar{width:230px;padding:24px 16px 18px;overflow:auto}
+  .app-frame .sidebar-label{display:block}
+  .app-frame .sidebar-note{display:grid}
+  .app-frame .sidebar>.profile{display:flex}
+  .app-frame .main-area{width:calc(100% - 230px);max-width:none;margin-left:230px;margin-right:0}
+}
