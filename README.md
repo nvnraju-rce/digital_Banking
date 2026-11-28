@@ -72,6 +72,8 @@ This learning app has no bank integration or payment rail; account movements are
 
 The application is a modular monolith: controllers delegate to module services and outbound adapters. Payment rails use a Strategy registry through `PaymentProcessor`; account processing is isolated behind `AccountLedgerPort`.
 
+Core banking access is selected when Spring starts using `CORE_BANKING_TYPE`. The current `database` adapter is the default and routes core account, balance, card, and transaction operations through the database-backed `CoreBankingService`. Add a separate adapter bean for each host type and condition it on that type before setting `CORE_BANKING_TYPE` to the new value. If no adapter matches the configured type, startup fails instead of silently falling back to the database. Changing the type requires an application restart.
+
 ## Frontend customization
 
 Use the **Customize** button to arrange dashboard widgets and change appearance. Navigation and widgets are in `frontend/src/App.jsx`; colors, spacing, and responsive behavior are in `frontend/src/styles.css`.

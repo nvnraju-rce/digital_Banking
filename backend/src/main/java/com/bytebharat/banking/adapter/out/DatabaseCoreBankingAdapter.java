@@ -10,15 +10,17 @@ import com.bytebharat.banking.model.BankingModels.TransferResponse;
 import com.bytebharat.banking.model.ProductModels.CasaRequest;
 import com.bytebharat.banking.payment.port.out.AccountLedgerPort;
 import com.bytebharat.banking.port.out.CoreBankingPort;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 
 @Component
-public class CoreBankingAdapter implements CoreBankingPort, AccountLedgerPort {
+@ConditionalOnProperty(prefix = "core.banking", name = "type", havingValue = "database", matchIfMissing = true)
+public class DatabaseCoreBankingAdapter implements CoreBankingPort, AccountLedgerPort {
     private final CoreBankingService coreLedger;
 
-    public CoreBankingAdapter(CoreBankingService coreLedger) {
+    public DatabaseCoreBankingAdapter(CoreBankingService coreLedger) {
         this.coreLedger = coreLedger;
     }
 
