@@ -416,3 +416,51 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#068
 .app-frame.theme-dark .insight-panel p{color:#d0e2e1}
 .app-frame.theme-dark .insight-panel .link-btn{color:#81dad4}
 .app-frame.theme-dark button:focus-visible,.app-frame.theme-dark input:focus-visible,.app-frame.theme-dark select:focus-visible{outline-color:#6bd6cd;box-shadow:0 0 0 2px rgba(18,38,42,.92)}
+
+/* Join the desktop rail to the toolbar; use a true drawer at tablet widths. */
+@media(min-width:1101px){
+  .app-frame .sidebar{top:8px;bottom:8px;left:8px;border-radius:24px}
+  .app-frame .main-area{width:min(calc(100% - 92px),1440px);max-width:1440px;margin-left:92px;margin-right:auto;padding:8px 12px 24px 0}
+  .app-frame .topbar{top:8px;margin:0 0 12px}
+}
+@media(max-width:1100px){
+  .app-frame .main-area{width:100%;max-width:none;margin:0;padding:8px 12px 20px}
+  .app-frame .topbar{position:sticky;top:6px;height:auto;min-height:0;grid-template-rows:34px 36px;gap:2px 8px;margin:0 0 12px;padding:5px 10px}
+  .app-frame .topbar .brand-mark,.app-frame .topbar .brand-mark img{width:32px;height:32px}
+  .app-frame .topbar .icon-button{width:36px;height:36px;min-height:36px}
+  .app-frame .mobile-menu{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border:1px solid rgba(30,82,88,.2);border-radius:50%;color:#214e55;background:rgba(255,255,255,.9)}
+  .app-frame .sidebar{position:fixed;z-index:15;top:90px;right:auto;bottom:10px;left:10px;width:min(310px,calc(100vw - 20px));padding:18px 14px;overflow:auto;border:1px solid rgba(255,255,255,.72);border-radius:24px;background:rgba(29,73,79,.94);box-shadow:0 22px 60px rgba(14,47,54,.28);transform:translateX(calc(-100% - 18px));transition:transform .22s ease}
+  .app-frame .sidebar.open{transform:translateX(0)}
+  .app-frame .sidebar-label{display:block;margin:4px 0 9px}
+  .app-frame .sidebar .brand{display:flex;padding:0 7px 18px}
+  .app-frame .sidebar .banking-nav{width:100%;margin:8px 0;padding:7px;display:grid;justify-items:stretch;gap:5px;border:1px solid rgba(255,255,255,.23);border-radius:20px;background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+  .app-frame .sidebar .primary-nav,.app-frame .sidebar .nav-group{position:relative;width:100%;min-width:0;margin:0}
+  .app-frame .sidebar .primary-nav,.app-frame .sidebar .nav-group-toggle{width:100%;height:auto;min-height:44px;padding:0 12px;display:flex;place-items:initial;align-items:center;justify-content:flex-start;gap:10px;border:0;border-radius:14px;color:#f5ffff;background:transparent;text-align:left}
+  .app-frame .sidebar .primary-nav .nav-text,.app-frame .sidebar .nav-group-toggle>span{display:block;flex:1}
+  .app-frame .sidebar .nav-group-toggle>i{display:block;margin-left:auto;color:#e2ffff}
+  .app-frame .sidebar .primary-nav::after,.app-frame .sidebar .nav-group-toggle::after{display:none}
+  .app-frame .sidebar .nav-group>.nav-submenu{position:static;width:auto;max-height:none;display:grid;gap:2px;margin:3px 0 6px 18px;padding:5px;border:1px solid rgba(255,255,255,.2);border-radius:16px;background:rgba(12,48,57,.26);box-shadow:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .app-frame .sidebar .nav-submenu .nav-item{min-height:38px;padding:7px 9px;border-radius:12px;color:#e8f5f5;font-size:11px}
+  .app-frame .sidebar .nav-submenu .nav-item.active,.app-frame .sidebar .nav-submenu .nav-child.active{color:#fff;background:rgba(126,220,212,.23)}
+  .app-frame .sidebar .nav-group>.nav-submenu .nav-child{display:flex}
+  .app-frame .sidebar .sidebar-note{display:grid}
+  .app-frame .sidebar>.profile{display:flex}
+  .app-frame .sidebar-backdrop{position:fixed;z-index:14;inset:90px 0 0;display:block;width:100%;height:auto;border:0;background:rgba(18,49,57,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+}
+@media(max-width:700px){
+  .app-frame .main-area{padding:6px 9px 18px}
+  .app-frame .topbar{top:6px;grid-template-rows:34px 36px;gap:2px 6px;margin:0 0 10px;padding:5px 8px}
+  .app-frame .sidebar{top:88px;bottom:8px;left:8px;width:min(310px,calc(100vw - 16px));max-height:calc(100dvh - 96px)}
+  .app-frame .sidebar-backdrop{inset:88px 0 0}
+}
+.app-frame .topbar-actions .icon-button{color:#214d55;border:1px solid rgba(32,77,85,.22);background:rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(21,61,70,.1),inset 0 1px 0 rgba(255,255,255,.95)}
+.app-frame .topbar-actions .icon-button svg{color:inherit;stroke-width:1.9}
+.app-frame .topbar-actions .customize-button{color:#74470f;border-color:#d28b3e;background:rgba(255,250,241,.96);font-weight:750}
+.app-frame .topbar-actions .secondary-btn{color:#284e55;border-color:rgba(32,77,85,.23);background:rgba(255,255,255,.92);font-weight:700}
+.app-frame .topbar .search-box{color:#315c62;border-color:rgba(32,77,85,.2);background:rgba(255,255,255,.88)}
+.app-frame .topbar .search-box input{color:#173d43;background:transparent}
+.app-frame .topbar .search-box input::placeholder{color:#526e74;opacity:1}
+.app-frame.theme-dark .topbar-actions .icon-button,.app-frame.theme-dark .topbar-actions .secondary-btn{color:#e7f4f2;border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.12)}
+.app-frame.theme-dark .topbar-actions .customize-button{color:#ffcf94;border-color:#cc9156;background:rgba(77,56,36,.62)}
+.app-frame.theme-dark .topbar .search-box{color:#e5f2f1;border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.1)}
+.app-frame.theme-dark .topbar .search-box input{color:#edf7f6}
