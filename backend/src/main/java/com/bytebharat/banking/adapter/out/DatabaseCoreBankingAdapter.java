@@ -8,8 +8,7 @@ import com.bytebharat.banking.model.BankingModels.DashboardResponse;
 import com.bytebharat.banking.model.BankingModels.TransferRequest;
 import com.bytebharat.banking.model.BankingModels.TransferResponse;
 import com.bytebharat.banking.model.ProductModels.CasaRequest;
-import com.bytebharat.banking.payment.port.out.AccountLedgerPort;
-import com.bytebharat.banking.port.out.CoreBankingPort;
+import com.bytebharat.banking.port.out.CoreBankingProvider;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
@@ -17,11 +16,16 @@ import java.math.BigDecimal;
 
 @Component
 @ConditionalOnProperty(prefix = "core.banking", name = "type", havingValue = "database", matchIfMissing = true)
-public class DatabaseCoreBankingAdapter implements CoreBankingPort, AccountLedgerPort {
+public class DatabaseCoreBankingAdapter implements CoreBankingProvider {
     private final CoreBankingService coreLedger;
 
     public DatabaseCoreBankingAdapter(CoreBankingService coreLedger) {
         this.coreLedger = coreLedger;
+    }
+
+    @Override
+    public String type() {
+        return "database";
     }
 
     @Override

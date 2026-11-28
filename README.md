@@ -72,7 +72,7 @@ This learning app has no bank integration or payment rail; account movements are
 
 The application is a modular monolith: controllers delegate to module services and outbound adapters. Payment rails use a Strategy registry through `PaymentProcessor`; account processing is isolated behind `AccountLedgerPort`.
 
-Core banking access is selected when Spring starts using `CORE_BANKING_TYPE`. The current `database` adapter is the default and routes core account, balance, card, and transaction operations through the database-backed `CoreBankingService`. Add a separate adapter bean for each host type and condition it on that type before setting `CORE_BANKING_TYPE` to the new value. If no adapter matches the configured type, startup fails instead of silently falling back to the database. Changing the type requires an application restart.
+Core banking access is selected at startup using `CORE_BANKING_TYPE`. A Spring-managed adapter factory routes the application's stable ports to the one matching `CoreBankingProvider`. The `database` provider is the default and reads/writes accounts, balances, cards, and transactions through the database-backed `CoreBankingService`. Add host-specific providers behind the same port, mark each as conditional on its type, and map host DTOs to the application models inside that provider. If no provider or multiple providers match, startup fails rather than falling back to the database. Changing the type requires an application restart. A real host provider still needs that host's API contract, credentials setup, and transport configuration.
 
 ## Frontend customization
 
