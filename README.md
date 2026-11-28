@@ -35,7 +35,15 @@ Open the Vite URL, usually `http://localhost:5173`. Vite forwards `/api` request
 
 ## Sign in
 
-Demo data is disabled by default. For local demonstration only, set `DEMO_DATA_ENABLED=true` before starting the API; this creates the `customer` demo account with password `Banking@12345` and sample financial records. Never enable demo data in a shared or hosted environment. Passwords are BCrypt-hashed, and five consecutive invalid attempts lock an account for 15 minutes.
+Demo data is disabled by default. For local demonstration only, set `DEMO_DATA_ENABLED=true` before starting the API. The customer IDs below are also their login IDs; all use the local demo password `Banking@12345`. Never enable demo data in a shared or hosted environment. Passwords are BCrypt-hashed, and five consecutive invalid attempts lock an account for 15 minutes.
+
+| Customer ID / login ID | Demo profile |
+| --- | --- |
+| `CUSTOMER-10043` | Aarav Mehta |
+| `CUSTOMER-10044` | Ananya Rao |
+| `CUSTOMER-10045` | Rohan Iyer |
+
+Each profile receives two synthetic accounts and a masked card on first demo startup. The legacy `customer` login remains available for local compatibility.
 
 JWTs are signed with the required `JWT_SECRET`, include issuer and audience claims, and expire after 30 minutes. The same secret must be configured across all API instances so tokens remain verifiable after restarts. Rotate it through the deployment secret store when planned session invalidation is needed. The browser keeps the token in memory only.
 
@@ -62,7 +70,7 @@ User credentials, profile changes, account details, account balances, transactio
 
 Local runs use the existing file-based H2 database at `C:/Softwares/h2/h2 database/northstar`, preserving the current local user records. Set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, and `SPRING_DATASOURCE_PASSWORD` to use PostgreSQL or another configured JDBC database. PostgreSQL's JDBC driver is included. For a hosted deployment, use a persistent database, set `JWT_SECRET` and database credentials in the platform's secret manager, leave `DEMO_DATA_ENABLED` unset or false, and set `JPA_DDL_AUTO=validate` after schema creation/migration. Container-local H2 files can be lost when an ephemeral service is replaced.
 
-Demo profile and sample account creation are both opt-in with `DEMO_DATA_ENABLED=true`; the default is disabled so a deployment does not create a known customer password or sample financial data. Existing records are not removed when the flag is disabled, but the known demo password is rejected unless demo mode is explicitly enabled.
+Demo profile and sample account creation are both opt-in with `DEMO_DATA_ENABLED=true`; the default is disabled so a deployment does not create known demo passwords or sample financial data. Existing records are not removed when the flag is disabled, but the known demo password is rejected unless demo mode is explicitly enabled.
 
 Protected customer data is queried using the authenticated JWT subject as the owner key. API authorization is deny-by-default for API paths, and responses carry no-store cache controls. The API does not implement MFA, verified email changes, or a real banking rail; add these controls and complete an independent security review before handling real financial data.
 
