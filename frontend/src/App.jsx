@@ -391,6 +391,7 @@ export default function App() {
     await apiFetch("/api/auth/password-reset/complete", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, "Could not reset your password. Please try again.");
   }
   async function openCasa(payload) { setBusy(true); try { await apiRequest("/api/modules/casa", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); await load(); setNotice("Account opened."); } catch(e) { setNotice(e.message); } finally { setBusy(false); } }
+  async function renameAccount(accountId,name) { setBusy(true);try { await apiRequest(`/api/modules/casa/${encodeURIComponent(accountId)}`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({name})});await load();setNotice("Account details saved."); } catch(e){setNotice(e.message);}finally{setBusy(false);} }
   async function openDeposit(payload) { setBusy(true); try { const item=await apiRequest("/api/modules/deposits",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});setDeposits(current=>[...current,item]);setNotice("Fixed deposit opened "); } catch(e) { setNotice(e.message); } finally { setBusy(false); } }
   async function applyLoan(payload) { setBusy(true); try { const item=await apiRequest("/api/modules/loans",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});setLoans(current=>[...current,item]);setNotice("Loan application submitted."); } catch(e) { setNotice(e.message); } finally { setBusy(false); } }
   async function makePayment(payload) { setBusy(true);setPaymentReceipt(null);try {const item=await apiRequest("/api/modules/payments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});setPaymentReceipt(item);await load();}catch(e){setNotice(e.message);}finally{setBusy(false);}}
@@ -413,7 +414,7 @@ export default function App() {
   if (!token || !data) return <Welcome busy={authBusy} error={authError || apiError} onLogin={login} onResetRequest={requestReset} onResetComplete={completeReset} />;
   const page = !data ? null : ({
     Overview: <Overview data={data} layout={layout} query={query} setView={setView} />,
-    Accounts: <CasaModule accounts={data.accounts} onOpen={openCasa} busy={busy} />,
+    Accounts: <CasaModule accounts={data.accounts} onOpen={openCasa} onRename={renameAccount} busy={busy} />,
     "Account Details": <ProductInquiryModule key={view} product="Account" mode="details" items={inquiryItems} result={inquiryResult} onSelect={(id) => selectInquiryRecord(view, id)} busy={inquiryBusy} />,
     "Account Statements": <ProductInquiryModule key={view} product="Account" mode="statement" items={inquiryItems} result={inquiryResult} onSelect={(id) => selectInquiryRecord(view, id)} busy={inquiryBusy} />,
     Deposits: <DepositsModule accounts={data.accounts} deposits={deposits} onOpen={openDeposit} busy={busy} />,

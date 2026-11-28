@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 
 import java.util.List;
 
@@ -22,15 +24,15 @@ public class CardsController {
     }
 
     @GetMapping("/api/core/cards")
-    public List<BankCard> cards() {
-        return cardsService.cards();
+    public List<BankCard> cards(@AuthenticationPrincipal Jwt jwt) {
+        return cardsService.cards(jwt.getSubject());
     }
 
     @PatchMapping("/api/core/cards/{cardId}")
-    public BankCard freezeCard(@PathVariable String cardId, @RequestBody(required = false) FreezeRequest request) {
+    public BankCard freezeCard(@AuthenticationPrincipal Jwt jwt,@PathVariable String cardId, @RequestBody(required = false) FreezeRequest request) {
         if (request == null || request.frozen() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Provide the frozen state.");
         }
-        return cardsService.setFrozen(cardId, request.frozen());
+        return cardsService.setFrozen(jwt.getSubject(),cardId, request.frozen());
     }
 }

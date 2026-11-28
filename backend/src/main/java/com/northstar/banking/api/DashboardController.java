@@ -4,6 +4,8 @@ import com.northstar.banking.application.DashboardService;
 import com.northstar.banking.model.BankingModels.DashboardResponse;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 
 @RestController
 public class DashboardController {
@@ -14,7 +16,7 @@ public class DashboardController {
     }
 
     @GetMapping("/api/core/dashboard")
-    public DashboardResponse dashboard() {
-        return dashboard.dashboard();
+    public DashboardResponse dashboard(@AuthenticationPrincipal Jwt jwt) {
+        return dashboard.dashboard(jwt.getSubject());
     }
 }

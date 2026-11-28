@@ -11,5 +11,5 @@ public class TransferService {
 
     public TransferService(CoreBankingPort core) { this.core = core; }
 
-    public TransferResponse transfer(TransferRequest request) { return core.transfer(request); }
+    public TransferResponse transfer(String userId,TransferRequest request) { return core.transfer(userId,request); }
 }

@@ -5,46 +5,48 @@ import com.northstar.banking.model.ProductModels.Loan;
 import com.northstar.banking.port.out.ProductDataPort;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import com.northstar.banking.persistence.FixedDepositRecord;
+import com.northstar.banking.persistence.FixedDepositRepository;
+import com.northstar.banking.persistence.LoanRecord;
+import com.northstar.banking.persistence.LoanRepository;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 @Component
 public class ProductDataAdapter implements ProductDataPort {
-    private final Map<String, List<FixedDeposit>> deposits = new HashMap<>();
-    private final Map<String, List<Loan>> loans = new HashMap<>();
+    private final FixedDepositRepository deposits;
+    private final LoanRepository loans;
+    public ProductDataAdapter(FixedDepositRepository deposits,LoanRepository loans){this.deposits=deposits;this.loans=loans;}
 
     @Override
-    public synchronized List<FixedDeposit> deposits(String userId) {
-        return List.copyOf(deposits.getOrDefault(userId, List.of()));
+    public List<FixedDeposit> deposits(String userId) {
+        return deposits.findAllByOwnerUserIdOrderByMaturityDateAsc(userId).stream().map(ProductDataAdapter::deposit).toList();
     }
 
     @Override
-    public synchronized Optional<FixedDeposit> findDeposit(String userId, String depositId) {
-        return deposits.getOrDefault(userId, List.of()).stream()
-                .filter(deposit -> deposit.id().equals(depositId)).findFirst();
+    public Optional<FixedDeposit> findDeposit(String userId, String depositId) {
+        return deposits.findByOwnerUserIdAndId(userId,depositId).map(ProductDataAdapter::deposit);
     }
 
     @Override
-    public synchronized void saveDeposit(String userId, FixedDeposit deposit) {
-        deposits.computeIfAbsent(userId, ignored -> new ArrayList<>()).add(deposit);
+    public void saveDeposit(String userId, FixedDeposit deposit) {
+        deposits.save(new FixedDepositRecord(deposit.id(),userId,deposit.sourceAccountId(),deposit.principal(),deposit.annualRate(),deposit.tenureMonths(),deposit.maturityValue(),deposit.maturityDate(),deposit.status()));
     }
 
     @Override
-    public synchronized List<Loan> loans(String userId) {
-        return List.copyOf(loans.getOrDefault(userId, List.of()));
+    public List<Loan> loans(String userId) {
+        return loans.findAllByOwnerUserIdOrderByAppliedOnDesc(userId).stream().map(ProductDataAdapter::loan).toList();
     }
 
     @Override
-    public synchronized Optional<Loan> findLoan(String userId, String loanId) {
-        return loans.getOrDefault(userId, List.of()).stream()
-                .filter(loan -> loan.id().equals(loanId)).findFirst();
+    public Optional<Loan> findLoan(String userId, String loanId) {
+        return loans.findByOwnerUserIdAndId(userId,loanId).map(ProductDataAdapter::loan);
     }
 
     @Override
-    public synchronized void saveLoan(String userId, Loan loan) {
-        loans.computeIfAbsent(userId, ignored -> new ArrayList<>()).add(loan);
+    public void saveLoan(String userId, Loan loan) {
+        loans.save(new LoanRecord(loan.id(),userId,loan.amount(),loan.tenureMonths(),loan.purpose(),loan.indicativeMonthlyPayment(),loan.status(),loan.appliedOn()));
     }
+    private static FixedDeposit deposit(FixedDepositRecord d){return new FixedDeposit(d.getId(),d.getSourceAccountId(),d.getPrincipal(),d.getAnnualRate(),d.getTenureMonths(),d.getMaturityValue(),d.getMaturityDate(),d.getStatus());}
+    private static Loan loan(LoanRecord l){return new Loan(l.getId(),l.getAmount(),l.getTenureMonths(),l.getPurpose(),l.getIndicativeMonthlyPayment(),l.getStatus(),l.getAppliedOn());}
 }

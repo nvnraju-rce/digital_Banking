@@ -9,6 +9,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.PutMapping;
+import com.northstar.banking.model.ProductModels.CasaUpdateRequest;
 
 import java.util.List;
 
@@ -21,22 +25,25 @@ public class AccountsController {
     }
 
     @GetMapping({"/api/core/accounts", "/api/modules/casa"})
-    public List<Account> accounts() {
-        return accounts.accounts();
+    public List<Account> accounts(@AuthenticationPrincipal Jwt jwt) {
+        return accounts.accounts(jwt.getSubject());
     }
 
     @PostMapping("/api/modules/casa")
-    public Account openCasa(@RequestBody CasaRequest request) {
-        return accounts.openAccount(request);
+    public Account openCasa(@AuthenticationPrincipal Jwt jwt,@RequestBody CasaRequest request) {
+        return accounts.openAccount(jwt.getSubject(),request);
     }
 
+    @PutMapping("/api/modules/casa/{accountId}")
+    public Account updateCasa(@AuthenticationPrincipal Jwt jwt,@PathVariable String accountId,@RequestBody CasaUpdateRequest request){return accounts.updateAccount(jwt.getSubject(),accountId,request.name());}
+
     @GetMapping("/api/modules/casa/{accountId}")
-    public Account accountDetails(@PathVariable String accountId) {
-        return accounts.details(accountId);
+    public Account accountDetails(@AuthenticationPrincipal Jwt jwt,@PathVariable String accountId) {
+        return accounts.details(jwt.getSubject(),accountId);
     }
 
     @GetMapping("/api/modules/casa/{accountId}/statement")
-    public AccountStatement accountStatement(@PathVariable String accountId) {
-        return accounts.statement(accountId);
+    public AccountStatement accountStatement(@AuthenticationPrincipal Jwt jwt,@PathVariable String accountId) {
+        return accounts.statement(jwt.getSubject(),accountId);
     }
 }

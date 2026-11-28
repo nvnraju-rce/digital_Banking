@@ -1,6 +1,6 @@
 package com.northstar.banking.adapter.out;
 
-import com.northstar.banking.core.CoreBankingService;
+import com.northstar.banking.core.PersistentCoreBankingService;
 import com.northstar.banking.model.BankingModels.Account;
 import com.northstar.banking.model.BankingModels.AccountStatement;
 import com.northstar.banking.model.BankingModels.BankCard;
@@ -16,55 +16,57 @@ import java.math.BigDecimal;
 
 @Component
 public class CoreBankingAdapter implements CoreBankingPort, AccountLedgerPort {
-    private final CoreBankingService coreLedger;
+    private final PersistentCoreBankingService coreLedger;
 
-    public CoreBankingAdapter(CoreBankingService coreLedger) {
+    public CoreBankingAdapter(PersistentCoreBankingService coreLedger) {
         this.coreLedger = coreLedger;
     }
 
     @Override
-    public DashboardResponse dashboard() {
-        return coreLedger.dashboard();
+    public DashboardResponse dashboard(String userId) {
+        return coreLedger.dashboard(userId);
     }
 
     @Override
-    public Account openAccount(CasaRequest request) {
-        return coreLedger.openCasa(request);
+    public Account openAccount(String userId,CasaRequest request) {
+        return coreLedger.openAccount(userId,request);
     }
 
     @Override
-    public Account accountDetails(String accountId) {
-        return coreLedger.accountDetails(accountId);
+    public Account updateAccount(String userId,String accountId,String name){return coreLedger.updateAccount(userId,accountId,name);}
+    @Override
+    public Account accountDetails(String userId,String accountId) {
+        return coreLedger.accountDetails(userId,accountId);
     }
 
     @Override
-    public AccountStatement accountStatement(String accountId) {
-        return coreLedger.accountStatement(accountId);
+    public AccountStatement accountStatement(String userId,String accountId) {
+        return coreLedger.accountStatement(userId,accountId);
     }
 
     @Override
-    public TransferResponse transfer(TransferRequest request) {
-        return coreLedger.transfer(request);
+    public TransferResponse transfer(String userId,TransferRequest request) {
+        return coreLedger.transfer(userId,request);
     }
 
     @Override
-    public BankCard setCardFrozen(String cardId, boolean frozen) {
-        return coreLedger.setCardFrozen(cardId, frozen);
+    public BankCard setCardFrozen(String userId,String cardId, boolean frozen) {
+        return coreLedger.setCardFrozen(userId,cardId, frozen);
     }
 
     @Override
-    public TransferResponse transferOwnAccounts(TransferRequest request) {
-        return coreLedger.transfer(request);
+    public TransferResponse transferOwnAccounts(String userId,TransferRequest request) {
+        return coreLedger.transfer(userId,request);
     }
 
     @Override
-    public void debitForPayment(String sourceAccountId, BigDecimal paymentAmount, BigDecimal fee,
+    public void debitForPayment(String userId,String sourceAccountId, BigDecimal paymentAmount, BigDecimal fee,
                                 String category, String memo) {
-        coreLedger.debitForPayment(sourceAccountId, paymentAmount, fee, category, memo);
+        coreLedger.debitForPayment(userId,sourceAccountId, paymentAmount, fee, category, memo);
     }
 
     @Override
-    public void reserveForDeposit(String sourceAccountId, BigDecimal principal) {
-        coreLedger.reserveForDeposit(sourceAccountId, principal);
+    public void reserveForDeposit(String userId,String sourceAccountId, BigDecimal principal) {
+        coreLedger.reserveForDeposit(userId,sourceAccountId, principal);
     }
 }

@@ -10,5 +10,5 @@ public class DashboardService {
 
     public DashboardService(CoreBankingPort core) { this.core = core; }
 
-    public DashboardResponse dashboard() { return core.dashboard(); }
+    public DashboardResponse dashboard(String userId) { return core.dashboard(userId); }
 }

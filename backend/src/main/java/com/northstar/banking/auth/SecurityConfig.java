@@ -3,6 +3,7 @@ package com.northstar.banking.auth;
 import com.nimbusds.jose.jwk.*;
 import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
 import org.springframework.context.annotation.*;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -67,15 +68,13 @@ public class SecurityConfig {
     }
 
     @Bean
+    @Order(1)
     org.springframework.boot.CommandLineRunner seedBankingUser(DigitalUserRepository users, PasswordEncoder encoder) {
         return args -> {
             DigitalUser user = users.findByUserIdIgnoreCase("customer").orElse(null);
             if (user == null) {
                 users.save(new DigitalUser("customer", "Account Holder", "0000000000", "customer@northstar.local",
                         encoder.encode("Banking@12345"), true));
-            } else if ("Aarav Mehta".equals(user.getName())) {
-                user.updateProfile("Account Holder", user.getMobileNo(), user.getEmailId());
-                users.save(user);
             }
         };
     }

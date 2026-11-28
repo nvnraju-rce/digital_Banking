@@ -9,10 +9,11 @@ import com.northstar.banking.model.BankingModels.TransferResponse;
 import com.northstar.banking.model.ProductModels.CasaRequest;
 
 public interface CoreBankingPort {
-    DashboardResponse dashboard();
-    Account openAccount(CasaRequest request);
-    Account accountDetails(String accountId);
-    AccountStatement accountStatement(String accountId);
-    TransferResponse transfer(TransferRequest request);
-    BankCard setCardFrozen(String cardId, boolean frozen);
+    DashboardResponse dashboard(String userId);
+    Account openAccount(String userId, CasaRequest request);
+    Account updateAccount(String userId,String accountId,String name);
+    Account accountDetails(String userId,String accountId);
+    AccountStatement accountStatement(String userId,String accountId);
+    TransferResponse transfer(String userId,TransferRequest request);
+    BankCard setCardFrozen(String userId,String cardId,boolean frozen);
 }

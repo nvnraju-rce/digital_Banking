@@ -748,6 +748,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#068
 .app-frame.theme-dark .category-copy>i{background:#3c5559}
 @media(max-width:1100px){.app-frame .topbar{border-radius:0 0 16px 16px}}
 @media(prefers-reduced-motion:reduce){.app-frame .sidebar .nav-item,.app-frame .sidebar .nav-group-toggle,.app-frame button{transition:none}}
+.app-frame .account-rename{display:flex;align-items:center;gap:7px;margin-top:8px}
+.app-frame .account-rename input{max-width:220px;min-height:34px;padding:0 9px}
+.app-frame .module-row-actions{display:grid;justify-items:end;gap:6px}
 
 /* Match the public sign-in home page to the signed-in glass gradient theme. */
 .welcome{background:radial-gradient(ellipse at 8% 12%,rgba(77,185,173,.2),transparent 35%),radial-gradient(ellipse at 94% 7%,rgba(242,189,124,.19),transparent 31%),linear-gradient(145deg,#edf6f5 0%,#f7f7f1 54%,#eaf3f3 100%)}

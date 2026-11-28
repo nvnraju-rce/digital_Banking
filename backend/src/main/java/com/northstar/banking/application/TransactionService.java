@@ -12,5 +12,5 @@ public class TransactionService {
 
     public TransactionService(CoreBankingPort core) { this.core = core; }
 
-    public List<Transaction> transactions() { return core.dashboard().transactions(); }
+    public List<Transaction> transactions(String userId) { return core.dashboard(userId).transactions(); }
 }

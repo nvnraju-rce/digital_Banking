@@ -13,5 +13,5 @@ public class OwnAccountPaymentProcessor implements PaymentProcessor {
  private final AccountLedgerPort ledger;
  public OwnAccountPaymentProcessor(AccountLedgerPort ledger){this.ledger=ledger;}
  @Override public PaymentType type(){return PaymentType.OWN;}
- @Override public PaymentReceipt process(PaymentRequest request,BigDecimal amount,String reference){TransferResponse result=ledger.transferOwnAccounts(new TransferRequest(request.sourceAccountId(),request.destinationAccountId(),amount,request.purpose()));return new PaymentReceipt(reference,type().name(),"COMPLETED",amount,"INR",result.message());}
+ @Override public PaymentReceipt process(String userId,PaymentRequest request,BigDecimal amount,String reference){TransferResponse result=ledger.transferOwnAccounts(userId,new TransferRequest(request.sourceAccountId(),request.destinationAccountId(),amount,request.purpose()));return new PaymentReceipt(reference,type().name(),"COMPLETED",amount,"INR",result.message());}
 }

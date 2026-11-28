@@ -5,6 +5,7 @@ import java.util.List;
 public final class ProductModels {
  private ProductModels() {}
  public record CasaRequest(String name,String type,BigDecimal openingBalance) {}
+ public record CasaUpdateRequest(String name) {}
  public record DepositRequest(String sourceAccountId,BigDecimal principal,int tenureMonths) {}
  public record FixedDeposit(String id,String sourceAccountId,BigDecimal principal,BigDecimal annualRate,int tenureMonths,BigDecimal maturityValue,LocalDate maturityDate,String status) {}
  public record DepositStatement(FixedDeposit deposit,List<DepositStatementLine> entries) {}

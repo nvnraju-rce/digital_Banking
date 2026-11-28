@@ -14,18 +14,15 @@ import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.UUID;
 
 @Service
 public class LoanService {
-    private static final String BANKING_USER = "customer";
     private static final BigDecimal ANNUAL_RATE = new BigDecimal("12.00");
     private final ProductDataPort products;
-    private final AtomicLong sequence = new AtomicLong(1003);
 
     public LoanService(ProductDataPort products) {
         this.products = products;
-        seedInitialLoans();
     }
 
     public List<Loan> loans(String userId) { return products.loans(userId); }
@@ -56,7 +53,7 @@ public class LoanService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                     "Enter a valid amount, purpose and tenure from 1 to 360 months.");
         }
-        Loan loan = createLoan("LN-" + sequence.getAndIncrement(), request.amount(), request.tenureMonths(),
+        Loan loan = createLoan("LN-" + UUID.randomUUID().toString().substring(0,12).toUpperCase(), request.amount(), request.tenureMonths(),
                 request.purpose().trim(), LocalDate.now());
         products.saveLoan(userId, loan);
         return loan;
@@ -65,12 +62,6 @@ public class LoanService {
     private Loan findLoan(String userId, String loanId) {
         return products.findLoan(userId, loanId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Loan application was not found."));
-    }
-
-    private void seedInitialLoans() {
-        LocalDate today = LocalDate.now();
-        products.saveLoan(BANKING_USER, createLoan("LN-2001", new BigDecimal("500000.00"), 36, "Home improvement", today));
-        products.saveLoan(BANKING_USER, createLoan("LN-2002", new BigDecimal("150000.00"), 24, "Education", today));
     }
 
     private Loan createLoan(String id, BigDecimal amount, int months, String purpose, LocalDate appliedOn) {

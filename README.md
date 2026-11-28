@@ -6,7 +6,7 @@ ByteBharat is a full-stack banking learning application with a Java Spring Boot 
 
 - Overview, CASA accounts, fixed deposits, loan applications, payments, cards, statements, profile maintenance, and spending insights
 - API-backed account, deposit, and loan details and statements
-- In-memory account ledger with transfer, card, and payment operations
+- Database-backed, customer-scoped accounts, balances, transactions, cards, deposits, and loan applications
 - Dashboard personalization, light and dark themes, and responsive layouts
 - Password reset by email through SMTP
 
@@ -49,15 +49,22 @@ Configure `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, and `MAIL_
 - `POST /api/auth/login`, `/api/auth/password-reset/request`, and `/api/auth/password-reset/complete`
 - `GET` and `POST /api/modules/casa`, `/api/modules/deposits`, and `/api/modules/loans`
 - `POST /api/modules/payments`
-- `GET` and `PATCH /api/auth/me` and `/api/auth/profile`
+- `GET /api/auth/me` and `PATCH /api/auth/profile`
+- `PUT /api/modules/casa/{accountId}` to update an account name
 
 Banking API routes require the bearer token returned by `/api/auth/login`; health and sign-in routes are public.
 
-## Data and boundaries
+## Database configuration
 
-Account, card, deposit, loan, and payment activity is held in server memory and resets when the backend restarts. User credentials and profile details are stored in the local H2 database. The application has no bank integration, payment rail, or lending decision and must not be used for real funds or customer financial data.
+User credentials, profile changes, account details, account balances, transactions, card controls, deposits, and loan applications are stored in the database and scoped to the authenticated user. Account-name changes and account activity remain after the backend restarts. Spending insights are calculated from that user's saved transactions. Dashboard appearance preferences remain in browser storage.
 
-To change the account, transaction, card, and insight values, edit `backend/src/main/java/com/northstar/banking/core/CoreBankingService.java`. Product records are initialized in `DepositService` and `LoanService`. Restart Spring Boot to reload the in-memory ledger.
+Local runs use the existing file-based H2 database at `C:/Softwares/h2/h2 database/northstar`, preserving the current local user records. Set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, and `SPRING_DATASOURCE_PASSWORD` to use PostgreSQL or another configured JDBC database. PostgreSQL's JDBC driver is included. For a hosted deployment, point these variables at a persistent database; container-local H2 files can be lost when an ephemeral service is replaced. `JPA_DDL_AUTO` defaults to `update` for the learning app.
+
+On first run, the existing `customer` demo profile receives the sample accounts and products once if it has no saved accounts. Those rows are then read and updated from the database. Set `DEMO_DATA_ENABLED=false` to disable this one-time sample-data import.
+
+This learning app has no bank integration or payment rail; account movements are simulated and do not move real funds.
+
+To change database-backed service behavior, edit `backend/src/main/java/com/northstar/banking/core/PersistentCoreBankingService.java`; the JPA records and repositories are under `backend/src/main/java/com/northstar/banking/persistence/`.
 
 The application is a modular monolith: controllers delegate to module services and outbound adapters. Payment rails use a Strategy registry through `PaymentProcessor`; account processing is isolated behind `AccountLedgerPort`.
 

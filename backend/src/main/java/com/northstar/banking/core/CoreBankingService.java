@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;
 
-@Service
+/* Legacy in-memory implementation retained for reference; the adapter uses PersistentCoreBankingService. */
 public class CoreBankingService {
     private final Map<String, Account> accounts = new LinkedHashMap<>();
     private final List<Transaction> transactions = new ArrayList<>();

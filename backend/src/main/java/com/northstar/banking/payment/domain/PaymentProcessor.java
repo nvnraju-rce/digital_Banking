@@ -4,5 +4,5 @@ import com.northstar.banking.payment.domain.PaymentModels.PaymentRequest;
 import java.math.BigDecimal;
 public interface PaymentProcessor {
  PaymentType type();
- PaymentReceipt process(PaymentRequest request,BigDecimal amount,String reference);
+ PaymentReceipt process(String userId,PaymentRequest request,BigDecimal amount,String reference);
 }

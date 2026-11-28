@@ -6,6 +6,8 @@ import com.northstar.banking.model.BankingModels.TransferResponse;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 
 @RestController
 public class TransfersController {
@@ -16,7 +18,7 @@ public class TransfersController {
     }
 
     @PostMapping("/api/core/transfers")
-    public TransferResponse transfer(@RequestBody TransferRequest request) {
-        return transfers.transfer(request);
+    public TransferResponse transfer(@AuthenticationPrincipal Jwt jwt,@RequestBody TransferRequest request) {
+        return transfers.transfer(jwt.getSubject(),request);
     }
 }

@@ -12,6 +12,6 @@ public class CardService {
 
     public CardService(CoreBankingPort core) { this.core = core; }
 
-    public List<BankCard> cards() { return core.dashboard().cards(); }
-    public BankCard setFrozen(String cardId, boolean frozen) { return core.setCardFrozen(cardId, frozen); }
+    public List<BankCard> cards(String userId) { return core.dashboard(userId).cards(); }
+    public BankCard setFrozen(String userId,String cardId, boolean frozen) { return core.setCardFrozen(userId,cardId, frozen); }
 }
