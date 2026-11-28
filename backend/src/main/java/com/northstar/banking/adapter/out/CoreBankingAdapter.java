@@ -1,6 +1,6 @@
 package com.northstar.banking.adapter.out;
 
-import com.northstar.banking.core.PersistentCoreBankingService;
+import com.northstar.banking.core.CoreBankingService;
 import com.northstar.banking.model.BankingModels.Account;
 import com.northstar.banking.model.BankingModels.AccountStatement;
 import com.northstar.banking.model.BankingModels.BankCard;
@@ -16,9 +16,9 @@ import java.math.BigDecimal;
 
 @Component
 public class CoreBankingAdapter implements CoreBankingPort, AccountLedgerPort {
-    private final PersistentCoreBankingService coreLedger;
+    private final CoreBankingService coreLedger;
 
-    public CoreBankingAdapter(PersistentCoreBankingService coreLedger) {
+    public CoreBankingAdapter(CoreBankingService coreLedger) {
         this.coreLedger = coreLedger;
     }
 

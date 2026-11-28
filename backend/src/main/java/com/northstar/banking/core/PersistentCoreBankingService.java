@@ -6,7 +6,6 @@ import com.northstar.banking.model.BankingModels.*;
 import com.northstar.banking.model.ProductModels.CasaRequest;
 import com.northstar.banking.persistence.*;
 import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import java.math.*;
@@ -14,7 +13,6 @@ import java.time.*;
 import java.util.*;
 import java.util.stream.Collectors;
 
-@Service
 public class PersistentCoreBankingService {
  private final BankAccountRepository accounts; private final BankTransactionRepository transactions; private final BankCardRepository cards; private final DigitalUserRepository users;
  public PersistentCoreBankingService(BankAccountRepository accounts,BankTransactionRepository transactions,BankCardRepository cards,DigitalUserRepository users){this.accounts=accounts;this.transactions=transactions;this.cards=cards;this.users=users;}
