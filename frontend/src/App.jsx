@@ -38,6 +38,14 @@ const DEFAULT_WIDGETS = WIDGETS.map((widget) => widget.id);
 const DASHBOARD_PROFILE_VERSION = 1;
 const money = (amount, currency = "INR") =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency, maximumFractionDigits: 2 }).format(amount);
+function readPreference(name, fallback) {
+  const key = "bytebharat-" + name;
+  const saved = localStorage.getItem(key);
+  if (saved !== null) return saved;
+  const previous = localStorage.getItem("northstar-" + name);
+  if (previous !== null) { localStorage.setItem(key, previous); localStorage.removeItem("northstar-" + name); return previous; }
+  return fallback;
+}
 function Icon({ name, size = 18 }) {
   const common = { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true };
   const paths = {
@@ -239,7 +247,7 @@ function CustomizePanel({ layout, setLayout, theme, setTheme, compact, setCompac
     <h3>Appearance</h3><div className="appearance-buttons"><button className={theme === "light" ? "chosen" : ""} onClick={() => setTheme("light")}><Icon name="sun" />Light</button><button className={theme === "dark" ? "chosen" : ""} onClick={() => setTheme("dark")}><Icon name="moon" />Dark</button></div>
     <label className="compact-setting"><input type="checkbox" checked={compact} onChange={(e) => setCompact(e.target.checked)} />Use compact spacing</label>
     <h3>Portable profile</h3><p>Move your widget order, visibility, theme and spacing between browsers. Account data and sign-in details are never included.</p><div className="profile-actions"><button className="secondary-btn" onClick={exportProfile}>Export profile</button><button className="secondary-btn" onClick={() => profileFile.current?.click()}>Import profile</button><input ref={profileFile} className="profile-file" type="file" accept="application/json,.json" onChange={importProfile} /></div>{profileMessage && <p className="profile-message" role="status">{profileMessage}</p>}
-    <button className="secondary-btn reset-btn" onClick={() => { localStorage.removeItem("northstar-layout"); localStorage.removeItem("northstar-theme"); localStorage.removeItem("northstar-compact"); location.reload(); }}>Reset dashboard layout</button>
+    <button className="secondary-btn reset-btn" onClick={() => { ["layout", "theme", "compact"].forEach((key) => { localStorage.removeItem("bytebharat-" + key); localStorage.removeItem("northstar-" + key); }); location.reload(); }}>Reset dashboard layout</button>
   </aside></div>;
 }
 export default function App() {
@@ -263,10 +271,10 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [query, setQuery] = useState("");
-  const [theme, setTheme] = useState(() => localStorage.getItem("northstar-theme") || "light");
-  const [compact, setCompact] = useState(() => localStorage.getItem("northstar-compact") === "true");
+  const [theme, setTheme] = useState(() => readPreference("theme", "light"));
+  const [compact, setCompact] = useState(() => readPreference("compact", "false") === "true");
   const [layout, setLayout] = useState(() => {
-    try { return JSON.parse(localStorage.getItem("northstar-layout")) || { order: DEFAULT_WIDGETS, visible: Object.fromEntries(DEFAULT_WIDGETS.map((id) => [id, true])) }; }
+    try { return JSON.parse(readPreference("layout", "")) || { order: DEFAULT_WIDGETS, visible: Object.fromEntries(DEFAULT_WIDGETS.map((id) => [id, true])) }; }
     catch { return { order: DEFAULT_WIDGETS, visible: Object.fromEntries(DEFAULT_WIDGETS.map((id) => [id, true])) }; }
   });
   const totalBalance = useMemo(() => data?.accounts.reduce((sum, account) => sum + Number(account.balance), 0) || 0, [data]);
@@ -319,9 +327,9 @@ export default function App() {
     if (!icon) { icon = document.createElement("link"); icon.rel = "icon"; document.head.appendChild(icon); }
     icon.type = "image/svg+xml"; icon.href = brandIcon;
   }, []);
-  useEffect(() => { localStorage.setItem("northstar-layout", JSON.stringify(layout)); }, [layout]);
-  useEffect(() => { localStorage.setItem("northstar-theme", theme); }, [theme]);
-  useEffect(() => { localStorage.setItem("northstar-compact", String(compact)); }, [compact]);
+  useEffect(() => { localStorage.setItem("bytebharat-layout", JSON.stringify(layout)); }, [layout]);
+  useEffect(() => { localStorage.setItem("bytebharat-theme", theme); }, [theme]);
+  useEffect(() => { localStorage.setItem("bytebharat-compact", String(compact)); }, [compact]);
   useEffect(() => {
     if (!mobileNavOpen) return;
     const closeOnEscape = (event) => { if (event.key === "Escape") setMobileNavOpen(false); };

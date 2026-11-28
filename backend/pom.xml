@@ -8,8 +8,8 @@
     <version>3.5.16</version>
     <relativePath/>
   </parent>
-  <groupId>com.northstar</groupId>
-  <artifactId>northstar-core-banking</artifactId>
+  <groupId>com.bytebharat</groupId>
+  <artifactId>bytebharat-banking</artifactId>
   <version>0.1.0</version>
   <name>ByteBharat Digital Banking</name>
   <description>Core banking REST API for ByteBharat digital banking</description>

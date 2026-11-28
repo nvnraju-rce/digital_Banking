@@ -6,5 +6,5 @@ RUN mvn -DskipTests package
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
-COPY --from=build /workspace/target/northstar-core-banking-0.1.0.jar app.jar
+COPY --from=build /workspace/target/bytebharat-banking-0.1.0.jar app.jar
 CMD ["java", "-jar", "app.jar"]

@@ -29,7 +29,7 @@ public class SecurityConfig {
 
     @Bean
     JwtEncoder jwtEncoder(SecretKey key) {
-        JWK jwk = new OctetSequenceKey.Builder(key).keyID("northstar-session-key").build();
+        JWK jwk = new OctetSequenceKey.Builder(key).keyID("bytebharat-session-key").build();
         return new NimbusJwtEncoder(new ImmutableJWKSet<>(new JWKSet(jwk)));
     }
 
@@ -73,7 +73,7 @@ public class SecurityConfig {
         return args -> {
             DigitalUser user = users.findByUserIdIgnoreCase("customer").orElse(null);
             if (user == null) {
-                users.save(new DigitalUser("customer", "Account Holder", "0000000000", "customer@northstar.local",
+                users.save(new DigitalUser("customer", "Account Holder", "0000000000", "customer@bytebharat.local",
                         encoder.encode("Banking@12345"), true));
             }
         };
