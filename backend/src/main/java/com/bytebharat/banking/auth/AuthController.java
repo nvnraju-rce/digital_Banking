@@ -12,6 +12,5 @@ public class AuthController {
  @PostMapping("/password-reset/complete") public ResponseEntity<Void> completeReset(@RequestBody AuthModels.ResetCompleteRequest request){auth.completePasswordReset(request.userId(),request.code(),request.newPassword());return ResponseEntity.noContent().build();}
  @PatchMapping("/profile") public AuthModels.UserDetails updateProfile(@AuthenticationPrincipal Jwt jwt,@RequestBody com.bytebharat.banking.model.ProductModels.ProfileUpdate request){return auth.updateProfile(jwt.getSubject(),request.name(),request.mobileNo(),request.emailId());}
  @GetMapping("/me") public AuthModels.UserDetails me(@AuthenticationPrincipal Jwt jwt){return auth.currentUser(jwt.getSubject());}
- @ExceptionHandler(PasswordResetEmailService.MailDeliveryFailure.class) public ResponseEntity<AuthModels.ErrorResponse> mailFailure(PasswordResetEmailService.MailDeliveryFailure ex){return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(new AuthModels.ErrorResponse(ex.getMessage()));}
  @ExceptionHandler(AuthService.AuthFailure.class) public ResponseEntity<AuthModels.ErrorResponse> failure(AuthService.AuthFailure ex){return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(new AuthModels.ErrorResponse(ex.getMessage()));}
 }

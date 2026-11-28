@@ -104,8 +104,15 @@ public class CoreBankingService {
         if (request.sourceAccountId().equals(request.destinationAccountId())) throw bad("Choose two different accounts.");
         String memo = request.memo() == null || request.memo().isBlank() ? "Account transfer" : request.memo().trim();
         if (memo.length() > 80) throw bad("Memo must be 80 characters or fewer.");
-        BankAccountRecord from = ownedAccount(owner, request.sourceAccountId(), true);
-        BankAccountRecord to = ownedAccount(owner, request.destinationAccountId(), true);
+        // Lock in a stable order so simultaneous A→B and B→A transfers cannot deadlock.
+        String firstId = request.sourceAccountId().compareTo(request.destinationAccountId()) < 0
+                ? request.sourceAccountId() : request.destinationAccountId();
+        String secondId = firstId.equals(request.sourceAccountId())
+                ? request.destinationAccountId() : request.sourceAccountId();
+        BankAccountRecord first = ownedAccount(owner, firstId, true);
+        BankAccountRecord second = ownedAccount(owner, secondId, true);
+        BankAccountRecord from = first.getId().equals(request.sourceAccountId()) ? first : second;
+        BankAccountRecord to = first.getId().equals(request.destinationAccountId()) ? first : second;
         if (from.getBalance().compareTo(amount) < 0) throw bad("The account has insufficient funds.");
         from.setBalance(from.getBalance().subtract(amount));
         to.setBalance(to.getBalance().add(amount));

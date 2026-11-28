@@ -16,8 +16,10 @@ Requirements: Java 21, Maven 3.6.3+ (or Eclipse with Maven integration), Node.js
 
 ### Start the API
 
-Open PowerShell in `backend` and run:
+Create a strong signing key for this PowerShell session, then start the API. Keep the key in an environment variable or deployment secret store; do not commit it.
 
+    $env:JWT_SECRET = node -e "process.stdout.write(require('node:crypto').randomBytes(32).toString('base64'))"
+    cd backend
     mvn spring-boot:run
 
 The API runs at `http://localhost:8080`.
@@ -33,13 +35,13 @@ Open the Vite URL, usually `http://localhost:5173`. Vite forwards `/api` request
 
 ## Sign in
 
-The initial account is `customer` with password `Banking@12345`. Passwords are stored as BCrypt hashes. Five consecutive invalid attempts lock the account for 15 minutes. Change the initial password before sharing a deployment.
+Demo data is disabled by default. For local demonstration only, set `DEMO_DATA_ENABLED=true` before starting the API; this creates the `customer` demo account with password `Banking@12345` and sample financial records. Never enable demo data in a shared or hosted environment. Passwords are BCrypt-hashed, and five consecutive invalid attempts lock an account for 15 minutes.
 
-JWTs expire after 30 minutes. The signing key is generated at startup, so sign in again after a backend restart. The browser keeps the token in memory only.
+JWTs are signed with the required `JWT_SECRET`, include issuer and audience claims, and expire after 30 minutes. The same secret must be configured across all API instances so tokens remain verifiable after restarts. Rotate it through the deployment secret store when planned session invalidation is needed. The browser keeps the token in memory only.
 
 ## Password reset email
 
-Configure `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, and `MAIL_FROM` in the backend environment. Gmail defaults use SMTP on port 587 with STARTTLS. Set `MAIL_PASSWORD` to a Google App Password in the active PowerShell session; do not commit mail credentials. If email delivery fails, the reset request is rejected and the code cannot be used.
+Configure `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, and `MAIL_FROM` in the backend environment. Gmail defaults use SMTP on port 587 with STARTTLS. Set `MAIL_PASSWORD` to a Google App Password in the active PowerShell session; do not commit mail credentials. Reset codes are stored as password hashes, expire after 10 minutes, allow at most five guesses, and are single-use. Reset request responses do not confirm whether an account exists.
 
 ## API routes
 
@@ -58,9 +60,11 @@ Banking API routes require the bearer token returned by `/api/auth/login`; healt
 
 User credentials, profile changes, account details, account balances, transactions, card controls, deposits, and loan applications are stored in the database and scoped to the authenticated user. Account-name changes and account activity remain after the backend restarts. Spending insights are calculated from that user's saved transactions. Dashboard appearance preferences remain in browser storage.
 
-Local runs use the existing file-based H2 database at `C:/Softwares/h2/h2 database/northstar`, preserving the current local user records. Set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, and `SPRING_DATASOURCE_PASSWORD` to use PostgreSQL or another configured JDBC database. PostgreSQL's JDBC driver is included. For a hosted deployment, point these variables at a persistent database; container-local H2 files can be lost when an ephemeral service is replaced. `JPA_DDL_AUTO` defaults to `update` for the learning app.
+Local runs use the existing file-based H2 database at `C:/Softwares/h2/h2 database/northstar`, preserving the current local user records. Set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, and `SPRING_DATASOURCE_PASSWORD` to use PostgreSQL or another configured JDBC database. PostgreSQL's JDBC driver is included. For a hosted deployment, use a persistent database, set `JWT_SECRET` and database credentials in the platform's secret manager, leave `DEMO_DATA_ENABLED` unset or false, and set `JPA_DDL_AUTO=validate` after schema creation/migration. Container-local H2 files can be lost when an ephemeral service is replaced.
 
-On first run, the existing `customer` demo profile receives the sample accounts and products once if it has no saved accounts. Those rows are then read and updated from the database. Set `DEMO_DATA_ENABLED=false` to disable this one-time sample-data import.
+Demo profile and sample account creation are both opt-in with `DEMO_DATA_ENABLED=true`; the default is disabled so a deployment does not create a known customer password or sample financial data. Existing records are not removed when the flag is disabled.
+
+Protected customer data is queried using the authenticated JWT subject as the owner key. API authorization is deny-by-default for API paths, and responses carry no-store cache controls. The API does not implement MFA, verified email changes, or a real banking rail; add these controls and complete an independent security review before handling real financial data.
 
 This learning app has no bank integration or payment rail; account movements are simulated and do not move real funds.
 
