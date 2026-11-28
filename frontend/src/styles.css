@@ -675,3 +675,38 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#068
 @media(max-width:700px){
   .app-frame .widget-stack>.widget.goal-panel,.app-frame .widget-stack>.widget.insight-panel{grid-column:1}
 }
+
+/* Keep the navigation inside its rail and make account pages use their available width. */
+.app-frame .sidebar,.app-frame .sidebar nav,.app-frame .nav-group,.app-frame .nav-product{min-width:0;max-width:100%;box-sizing:border-box}
+.app-frame .sidebar{overflow-x:hidden}
+.app-frame .sidebar .nav-submenu{width:calc(100% - 19px);max-width:calc(100% - 19px);min-width:0;margin-left:19px;overflow-x:hidden;box-sizing:border-box}
+.app-frame .sidebar .nav-product{width:100%;overflow:hidden}
+.app-frame .sidebar .nav-submenu .nav-item{width:100%;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+.app-frame .sidebar .nav-submenu .nav-child{padding-left:9px;padding-right:6px;font-size:10px}
+.app-frame .two-column{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:12px;align-items:stretch}
+.app-frame .two-column>.panel,.app-frame .two-column>.panel+.panel{min-width:0;padding:14px;border-radius:12px}
+.app-frame .two-column .panel-heading{margin:-2px -2px 8px;padding:2px 2px 9px}
+.app-frame .two-column .panel-heading p{margin:4px 0 0;color:#687d88;font-size:10px}
+.app-frame .two-column .account-row{min-height:58px}
+.app-frame .transfer-context .account-row{min-height:48px}
+.app-frame .activity-subheading{margin:10px 0 0!important;padding-top:10px!important;border-top:1px solid #e4ecef;border-bottom:0}
+.app-frame .transfer-context .transaction-list,.app-frame .page-panel>.transaction-list{padding:0}
+.app-frame .transfer-context .transaction-row,.app-frame .page-panel>.transaction-list .transaction-row{grid-template-columns:28px minmax(0,1fr) auto;gap:7px;min-height:47px}
+.app-frame .transfer-context .transaction-row time,.app-frame .page-panel>.transaction-list .transaction-row time{display:none}
+.app-frame .transfer-context .transaction-row>strong,.app-frame .page-panel>.transaction-list .transaction-row>strong{min-width:68px}
+.app-frame .category-row{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:56px;border-bottom:1px solid #e4ecef}
+.app-frame .category-row:last-child{border-bottom:0}
+.app-frame .category-copy{min-width:0;display:grid;gap:8px}
+.app-frame .category-copy>b{font-size:11px}
+.app-frame .category-copy>i{height:5px;display:block;overflow:hidden;border-radius:9px;background:#edf2f3}
+.app-frame .category-copy>i>span{height:100%;display:block;border-radius:inherit}
+.app-frame .category-value{display:grid;justify-items:end;gap:2px}
+.app-frame .category-value strong{font-size:11px}
+.app-frame .category-value small{color:#687d88;font-size:9px}
+.app-frame .statement-panel>.panel-heading{margin:2px 0 12px;padding:0 0 10px}
+.app-frame .statement-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px;padding:10px 0;border-bottom:1px solid #e4ecef}
+.app-frame .statement-summary>div{min-width:0;display:grid;gap:5px}
+.app-frame .statement-summary small{color:#687d88;font-size:9px;font-weight:750;letter-spacing:.06em}
+.app-frame .statement-summary b{overflow:hidden;color:#173b56;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:850px){.app-frame .two-column{grid-template-columns:minmax(0,1fr)}.app-frame .two-column>.panel+.panel{border-top:1px solid #e4ecef}}
+@media(max-width:560px){.app-frame .statement-summary{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.app-frame .two-column>.panel,.app-frame .two-column>.panel+.panel{padding:12px}}
