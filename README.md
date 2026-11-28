@@ -64,7 +64,7 @@ On first run, the existing `customer` demo profile receives the sample accounts 
 
 This learning app has no bank integration or payment rail; account movements are simulated and do not move real funds.
 
-`CoreBankingService` uses the database-backed persistence service for account, transaction, and card data. The JPA records and repositories are under `backend/src/main/java/com/northstar/banking/persistence/`.
+`CoreBankingService` reads and writes account, transaction, and card data through the JPA repositories under `backend/src/main/java/com/northstar/banking/persistence/`.
 
 The application is a modular monolith: controllers delegate to module services and outbound adapters. Payment rails use a Strategy registry through `PaymentProcessor`; account processing is isolated behind `AccountLedgerPort`.
 
